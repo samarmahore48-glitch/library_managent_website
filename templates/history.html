@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+{% block content %}
+<div style="margin-bottom: 25px;">
+    <h1><i class="fas fa-history"></i> Transaction History</h1>
+    <p style="color:#94a3b8">Library usage logs for {{ session['user']['name'] }}</p>
+</div>
+
+<div class="glass">
+    {% if txs %}
+    <table style="width:100%; border-collapse:collapse;">
+        <thead>
+            <tr style="border-bottom: 1px solid #1e293b;">
+                <th style="padding:15px; text-align:left;">Book Details</th>
+                <th style="padding:15px; text-align:left;">Member</th>
+                <th style="padding:15px; text-align:left;">Issue/Due</th>
+                <th style="padding:15px; text-align:left;">Fine</th>
+                <th style="padding:15px; text-align:left;">Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for t in txs %}
+            <tr style="border-bottom: 1px solid #0f172a;">
+                <td style="padding:15px;">
+                    {% if t.book %}
+                        <b style="color:#f8fafc">{{ t.book.title }}</b><br>
+                        <small style="color:#64748b">ISBN: {{ t.book.isbn }}</small>
+                    {% else %}
+                        <span style="color:#ef4444">Deleted Asset</span>
+                    {% endif %}
+                </td>
+                <td style="padding:15px;"><i class="fas fa-user-graduate" style="font-size:0.8rem;"></i> {{ t.student_name }}</td>
+                <td style="padding:15px;">
+                    <small>Issued: {{ t.issue_date.strftime('%d %b') }}</small><br>
+                    <small style="color:#ef4444">Due: {{ t.due_date.strftime('%d %b') }}</small>
+                </td>
+                <td style="padding:15px; font-weight:bold; color: {{ '#ef4444' if t.live_fine > 0 else '#10b981' }}">
+                    ₹{{ t.live_fine }}
+                </td>
+                <td style="padding:15px;">
+                    {% if not t.return_date %}
+                        {% if session['user']['role'] == 'admin' %}
+                            <a href="/return/{{ t.id }}" class="btn" style="padding:5px 12px; font-size:0.8rem; background:#10b981; text-decoration:none;">Return Book</a>
+                        {% else %}
+                            <span style="color:#f59e0b; background:rgba(245,158,11,0.1); padding:4px 8px; border-radius:5px;">Pending</span>
+                        {% endif %}
+                    {% else %}
+                        <span style="color:#64748b; font-style:italic;">Returned ({{ t.return_date.strftime('%d %b') }})</span>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <div style="text-align:center; padding:50px; color:#64748b;">
+        <i class="fas fa-inbox fa-3x"></i>
+        <p>No activity recorded yet.</p>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

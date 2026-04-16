@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Lumina Register</title>
+    <style>
+        body { background: #030712; color: white; display: flex; justify-content: center; align-items: center; height: 100vh; font-family: sans-serif; margin: 0; }
+        .box { background: #0f172a; padding: 40px; border-radius: 20px; width: 320px; border: 1px solid #1e293b; text-align: center; }
+        input { width: 100%; padding: 12px; margin: 10px 0; background: #030712; border: 1px solid #334151; color: white; border-radius: 8px; box-sizing: border-box; }
+        .btn { width: 100%; padding: 12px; background: #10b981; border: none; color: white; border-radius: 8px; cursor: pointer; font-weight: bold; margin-top: 10px; }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h1 style="color:#10b981">NEW MEMBER</h1>
+        <p style="color:#64748b; font-size:0.9rem;">Create your Student ID</p>
+        <form action="/register" method="POST">
+            <input type="text" name="u" placeholder="Username" required>
+            <input type="password" name="p" placeholder="Password" required>
+            <button class="btn">CREATE ACCOUNT</button>
+        </form>
+        <p style="font-size:0.8rem; margin-top:20px; color:#94a3b8;">Already have an ID? <a href="/" style="color:#10b981; text-decoration:none;">Login Hub</a></p>
+    </div>
+</body>
+</html>

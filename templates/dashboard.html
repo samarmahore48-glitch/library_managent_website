@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block content %}
+<div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-bottom: 30px;">
+    <div class="glass"><h3>Global Stock</h3><h1>{{ b }}</h1></div>
+    <div class="glass" style="border-left: 4px solid var(--p)"><h3>Active Issues</h3><h1>{{ a }}</h1></div>
+    <div class="glass" style="border-left: 4px solid #ef4444"><h3>Total Fines</h3><h1 style="color:#ef4444">₹{{ f }}</h1></div>
+</div>
+<div class="glass"><h3>Category Analysis</h3><canvas id="c"></canvas></div>
+<script>
+    new Chart(document.getElementById('c'), {
+        type: 'bar', data: { labels: {{ l|tojson }}, datasets: [{ label: 'Books', data: {{ v|tojson }}, backgroundColor: '#6366f1' }] }
+    });
+</script>
+{% endblock %}

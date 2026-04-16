@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>College Library</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root { --p: #6366f1; --bg: #030712; --glass: rgba(15, 23, 42, 0.8); }
+        body { margin: 0; background: var(--bg); color: white; font-family: 'Inter', sans-serif; display: flex; height: 100vh; overflow: hidden; }
+        .sidebar { width: 250px; background: #0f172a; padding: 25px; border-right: 1px solid #1e293b; display: flex; flex-direction: column; }
+        .main { flex: 1; padding: 40px; overflow-y: auto; background: radial-gradient(circle at top right, #1e1b4b, transparent); }
+        .nav-link { padding: 14px; color: #94a3b8; text-decoration: none; border-radius: 10px; margin-bottom: 8px; transition: 0.3s; display: flex; align-items: center; gap: 10px; }
+        .nav-link:hover, .active { background: var(--p); color: white; }
+        .glass { background: var(--glass); backdrop-filter: blur(10px); border-radius: 15px; padding: 20px; border: 1px solid #1e293b; }
+        .btn { background: var(--p); border: none; padding: 10px 18px; color: white; border-radius: 8px; cursor: pointer; font-weight: 600; }
+        input { background: #020617; border: 1px solid #334151; color: white; padding: 10px; border-radius: 8px; outline: none; }
+        table { width: 100%; border-collapse: collapse; }
+        th { text-align: left; color: #64748b; padding: 12px; border-bottom: 1px solid #1e293b; font-size: 0.8rem; text-transform: uppercase; }
+        td { padding: 15px; border-bottom: 1px solid #0f172a; }
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+        <h2 style="color:var(--p); margin-bottom:40px;">WELCOME</h2>
+        <a href="/inventory" class="nav-link"><i class="fas fa-book"></i> Library</a>
+        {% if session.get('user', {}).get('role') == 'admin' %}
+            <a href="/dashboard" class="nav-link"><i class="fas fa-chart-line"></i> Dashboard</a>
+            <a href="/history" class="nav-link"><i class="fas fa-history"></i> Log History</a>
+        {% endif %}
+        <div style="margin-top: auto;">
+            <div style="margin-bottom: 20px; font-size: 0.8rem; color: #64748b;">Logged as: <b style="color:white">{{ session.get('user', {}).get('name') }}</b></div>
+            <a href="/logout" class="nav-link" style="color:#ef4444"><i class="fas fa-sign-out-alt"></i> Logout</a>
+        </div>
+    </div>
+    <div class="main">
+        {% with msgs = get_flashed_messages(with_categories=true) %}
+            {% for cat, msg in msgs %}<div style="background:{{ '#10b981' if cat=='success' else '#ef4444' }}; padding:10px; border-radius:8px; margin-bottom:20px;">{{ msg }}</div>{% endfor %}
+        {% endwith %}
+        {% block content %}{% endblock %}
+    </div>
+</body>
+</html>
