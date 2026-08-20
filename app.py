@@ -9,6 +9,7 @@ app.config.from_object(Config)
 db.init_app(app)
 
 ADMIN_PASS = "admin"
+#ADMIN PASS
 
 def get_fine(due_date):
     if datetime.utcnow() > due_date:
